@@ -28,6 +28,22 @@ npm run preview
 Browser tests exercise touch interaction at 320, 375, and 390 pixel portrait
 widths. The production site is the static `dist/` directory.
 
+## Deployment
+
+Deployments are handled by GitHub Actions. The built `dist/` directory is
+rsynced over SSH to the hosting box.
+
+| Workflow | Trigger | Target directory |
+| --- | --- | --- |
+| `.github/workflows/main.yml` | pushes to `main` | `board-game/` |
+
+The workflow uses the `production` environment and expects the following
+secrets to be configured manually:
+
+- `SSH_HOST`
+- `SSH_USER`
+- `SSH_PASSWORD`
+
 ## Play
 
 You are **P**, the opponent is **E**. You take the first turn.
